@@ -1372,7 +1372,26 @@
             </div>
           </div>
         </section>
-      </main>
+      
+    <!-- ORBIT CREATE FOLDER DIALOG -->
+    <div class="orbit-folder-overlay" id="orbit-folder-modal" hidden>
+      <div class="orbit-folder-dialog" role="dialog" aria-modal="true" aria-labelledby="orbit-folder-title">
+        <div class="orbit-folder-heading">
+          <div class="orbit-folder-icon" aria-hidden="true">📁</div>
+          <div>
+            <h2 id="orbit-folder-title">Create a folder</h2>
+            <p>Give your files a little home ♡</p>
+          </div>
+        </div>
+        <input id="orbit-folder-name" type="text" maxlength="60" placeholder="Folder name" autocomplete="off" />
+        <p class="orbit-folder-error" id="orbit-folder-error" role="alert" hidden></p>
+        <div class="orbit-folder-actions">
+          <button type="button" class="orbit-folder-cancel" id="orbit-folder-cancel">Cancel</button>
+          <button type="button" class="orbit-folder-create" id="orbit-folder-create">Create</button>
+        </div>
+      </div>
+    </div>
+</main>
     </div>
 
     <script src="script.js"></script>
