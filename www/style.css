@@ -3640,3 +3640,16 @@ body {
 .attendance-type-switch { display:flex; gap:8px; margin:0 0 20px; }
 .attendance-type-tab { flex:1; padding:11px 14px; border:1px solid var(--border); border-radius:10px; background:var(--card); color:var(--text); font:inherit; cursor:pointer; }
 .attendance-type-tab.active { background:var(--primary); border-color:var(--primary); color:#fff; }
+
+
+/* FIX: keep class subject text readable while typing on Android */
+#class-form #class-subject {
+  color: #33251d !important;
+  -webkit-text-fill-color: #33251d !important;
+  caret-color: #9b6500;
+  background-color: #f3e3d2;
+}
+#class-form #class-subject::selection {
+  background: #9bd8cf;
+  color: #33251d;
+}
