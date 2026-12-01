@@ -606,6 +606,11 @@ if (mottoCard) {
 
   if (!monthDisplay || !daysContainer || !eventList) return;
 
+  const subjectColourPalette=["#B9A5DF","#8DBBA1","#E8B38F","#D995A9","#8EBDD7","#D6C98A","#A6A6C9","#C6A08A","#7FA6C5","#C2A7B0","#A9C3B5","#E0A5A0"];
+  function loadSubjectColours(){const v=loadStorage("orbitSubjectColors",{});return v&&typeof v==="object"?v:{}}
+  function subjectColour(subject){const m=loadSubjectColours();if(m[subject])return m[subject];let h=0;for(let i=0;i<subject.length;i++)h=(h*31+subject.charCodeAt(i))>>>0;return subjectColourPalette[h%subjectColourPalette.length]}
+  function getSubjectNames(){const c=loadStorage("orbitTimetable",[]);return [...new Set((Array.isArray(c)?c:[]).map(x=>x&&x.subject).filter(Boolean))].sort((a,b)=>a.localeCompare(b))}
+  function renderCalendarSubjectColours(){const host=getElement("calendar-subject-colours");if(!host)return;host.innerHTML="";const subjects=getSubjectNames();if(!subjects.length){host.innerHTML='<small class="orbit-subject-colour-hint">Add subjects in Attendance to customise their colours.</small>';return;}subjects.forEach(subject=>{const row=document.createElement("div");row.className="calendar-subject-colour-row";const label=document.createElement("span");label.textContent=subject;const wrap=document.createElement("div");wrap.className="orbit-subject-palette compact";const current=subjectColour(subject);subjectColourPalette.forEach(colour=>{const btn=document.createElement("button");btn.type="button";btn.className="orbit-subject-swatch";btn.style.setProperty("--swatch",colour);btn.dataset.subjectColour=colour;btn.setAttribute("aria-label",subject+" colour "+colour);if(colour.toLowerCase()===current.toLowerCase())btn.classList.add("selected");btn.addEventListener("click",()=>{const map=loadSubjectColours();map[subject]=colour;saveStorage("orbitSubjectColors",map);renderCalendarSubjectColours();renderAll();});wrap.appendChild(btn);});row.append(label,wrap);host.appendChild(row);});}
   const today = new Date();
 
   let currentMonth = new Date(today.getFullYear(), today.getMonth(), 1);
@@ -813,7 +818,8 @@ if (mottoCard) {
       const card = document.createElement("div");
       card.className = "calendar-event-item";
 
-      const colour = categoryColours[event.category] || "#E8B4C8";
+      const matchedSubject=getSubjectNames().find(s=>s.toLowerCase()===event.title.trim().toLowerCase());
+      const colour=matchedSubject?subjectColour(matchedSubject):(categoryColours[event.category]||"#E8B4C8");
 
       card.style.setProperty("--event-colour", colour);
 
@@ -965,6 +971,7 @@ if (mottoCard) {
     renderCalendar();
     renderEvents();
     renderSelectedDateEvents();
+    renderCalendarSubjectColours();
   }
 
   renderAll();
@@ -1010,6 +1017,13 @@ if (mottoCard) {
   let activeAttendanceType = "lecture";
 
   const subjectAttendanceList = getElement("subject-attendance-list");
+  const subjectColourPalette=["#B9A5DF","#8DBBA1","#E8B38F","#D995A9","#8EBDD7","#D6C98A","#A6A6C9","#C6A08A","#7FA6C5","#C2A7B0","#A9C3B5","#E0A5A0"];
+  const subjectColourPicker=getElement("subject-colour-picker");let selectedSubjectColour=null;
+  function loadSubjectColours(){const v=loadStorage("orbitSubjectColors",{});return v&&typeof v==="object"?v:{}}
+  function subjectColour(subject){const m=loadSubjectColours();if(m[subject])return m[subject];let h=0;for(let i=0;i<subject.length;i++)h=(h*31+subject.charCodeAt(i))>>>0;return subjectColourPalette[h%subjectColourPalette.length]}
+  function refreshSubjectColourPicker(){if(!subjectColourPicker)return;const subject=subjectInput.value.trim();const colour=selectedSubjectColour||(subject?subjectColour(subject):subjectColourPalette[0]);subjectColourPicker.querySelectorAll(".orbit-subject-swatch").forEach(btn=>btn.classList.toggle("selected",btn.dataset.subjectColour.toLowerCase()===colour.toLowerCase()));}
+  subjectColourPicker?.addEventListener("click",event=>{const btn=event.target.closest(".orbit-subject-swatch");if(btn){selectedSubjectColour=btn.dataset.subjectColour;refreshSubjectColourPicker();}});
+  subjectInput?.addEventListener("input",()=>{selectedSubjectColour=null;refreshSubjectColourPicker();});
   const attendanceCalendar = getElement("attendance-calendar");
 
   if (!dayPicker || !scheduleContainer || !classForm) return;
@@ -1203,6 +1217,7 @@ if (mottoCard) {
     dailyClasses.forEach((item) => {
       const card = document.createElement("div");
       card.className = "timetable-class-card";
+      card.style.setProperty("--subject-colour",subjectColour(item.subject));
 
       const details = document.createElement("div");
       details.className = "timetable-class-details";
@@ -1415,6 +1430,7 @@ function markAttendance(item, status) {
 
       const name = document.createElement("span");
       name.textContent = subject;
+      name.style.setProperty("--subject-colour",subjectColour(subject));name.classList.add("subject-colour-name");
 
       const value = document.createElement("strong");
       value.textContent = total ? `${percentage}%` : "Not marked yet";
@@ -1427,6 +1443,7 @@ function markAttendance(item, status) {
       const fill = document.createElement("div");
       fill.className = "subject-attendance-fill";
       fill.style.width = `${percentage}%`;
+      fill.style.backgroundColor=subjectColour(subject);
 
       track.appendChild(fill);
 
@@ -1449,6 +1466,7 @@ function markAttendance(item, status) {
     saveClassButton.textContent = item ? "Update Class" : "Save Class";
 
     subjectInput.value = item ? item.subject : "";
+    selectedSubjectColour=item?subjectColour(item.subject):null;refreshSubjectColourPicker();
     dayInput.value = item ? item.day : getDayName(parseISODate(selectedDate));
 
     startInput.value = item ? item.start : "";
@@ -1513,6 +1531,7 @@ function markAttendance(item, status) {
         item.end = end;
         item.room = room;
         item.type = type;
+        const colourMap=loadSubjectColours();if(selectedSubjectColour)colourMap[subject]=selectedSubjectColour;saveStorage("orbitSubjectColors",colourMap);
 
         attendanceRecords.forEach((record) => {
           if (String(record.classId) === String(editingClassId)) {
@@ -1521,6 +1540,7 @@ function markAttendance(item, status) {
         });
       }
     } else {
+      const colourMap=loadSubjectColours();if(selectedSubjectColour)colourMap[subject]=selectedSubjectColour;saveStorage("orbitSubjectColors",colourMap);
       classes.push({
         id: Date.now().toString() + Math.random().toString(16).slice(2),
         subject,
