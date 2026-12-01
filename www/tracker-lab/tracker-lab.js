@@ -2,7 +2,7 @@
   const STORAGE_KEY = "orbit_tracker_lab_v1";
   const $ = (id) => document.getElementById(id);
   const today = new Date(); today.setHours(0,0,0,0);
-  const dateKey = (d) => { const x=new Date(d); x.setHours(0,0,0,0); return x.toISOString().slice(0,10); };
+  const dateKey = (d) => { const x=new Date(d); x.setHours(0,0,0,0); return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0"); };
   const fromKey = (key) => { const [y,m,d]=key.split("-").map(Number); return new Date(y,m-1,d); };
   const fmtDate = (d) => d.toLocaleDateString(undefined,{weekday:"long",month:"short",day:"numeric",year:"numeric"});
   const starter = {
@@ -90,7 +90,7 @@
     milestones.forEach(([emoji,title,desc,unlocked])=>{const card=document.createElement("div");card.className="milestone"+(unlocked?" unlocked":"");card.innerHTML='<span class="badge"></span><div><strong></strong><small></small></div>';card.querySelector(".badge").textContent=unlocked?emoji:"🔒";card.querySelector("strong").textContent=title;card.querySelector("small").textContent=unlocked?"Unlocked · "+desc:desc;$("milestones").append(card);});
   }
   function render(){renderStats();renderHeatmap();renderSkills();renderMilestones();selectDay(selectedDay);}
-  $("logToday").addEventListener("click",()=>{selectedDay=dateKey(today);$("logDateLabel").textContent=fmtDate(today);$("minutesInput").value=data.logs[selectedDay]||30;$("logDialog").showModal();});
+  $("logToday").addEventListener("click",()=>{$("logDateLabel").textContent=fmtDate(fromKey(selectedDay));$("minutesInput").value=data.logs[selectedDay]||30;$("logDialog").showModal();});
   $("heatmap").addEventListener("dblclick",event=>{const cell=event.target.closest(".heat-cell");if(!cell)return;selectedDay=cell.dataset.date;$("logDateLabel").textContent=fmtDate(fromKey(selectedDay));$("minutesInput").value=data.logs[selectedDay]||30;$("logDialog").showModal();});
   $("logForm").addEventListener("submit",event=>{if(event.submitter&&event.submitter.id==="saveLog"){const value=Math.max(0,Math.min(1440,Number($("minutesInput").value)||0));if(value===0)delete data.logs[selectedDay];else data.logs[selectedDay]=value;save();} });
   $("addSkill").addEventListener("click",()=>{const name=prompt("Name this skill:");if(!name||!name.trim())return;const detail=prompt("Add a short note or focus area (optional):")||"";data.skills.push({id:data.nextId++,name:name.trim(),detail:detail.trim(),progress:0});save();});
