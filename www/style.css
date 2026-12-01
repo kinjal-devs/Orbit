@@ -3584,3 +3584,54 @@ body {
 .nav-item span {
     color: inherit;
 }
+
+
+/* =========================================
+   ORBIT THEME-AWARE CREATE FOLDER DIALOG
+========================================= */
+.orbit-folder-overlay[hidden] { display: none !important; }
+.orbit-folder-overlay {
+  position: fixed; inset: 0; z-index: 10050;
+  display: flex; align-items: center; justify-content: center;
+  padding: 22px;
+  background: rgba(0,0,0,.42);
+  backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+}
+.orbit-folder-dialog {
+  width: min(100%, 390px);
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  background: var(--card);
+  color: var(--text);
+  box-shadow: 0 18px 50px rgba(0,0,0,.22);
+  animation: orbitFolderDialogIn .2s ease-out;
+}
+.orbit-folder-heading { display:flex; align-items:center; gap:14px; margin-bottom:22px; }
+.orbit-folder-icon {
+  width:48px; height:48px; flex:0 0 48px;
+  display:grid; place-items:center;
+  border-radius:15px; background:var(--background); border:1px solid var(--border);
+  font-size:22px;
+}
+.orbit-folder-dialog h2 { margin:0; color:var(--text); font-size:21px; font-weight:600; }
+.orbit-folder-dialog .orbit-folder-heading p { margin:5px 0 0; color:var(--muted); font-size:13px; }
+#orbit-folder-name {
+  width:100%; min-height:48px; padding:12px 14px;
+  color:var(--text); background:var(--background);
+  border:1px solid var(--border); border-radius:13px;
+  font:inherit; font-size:15px; outline:none;
+}
+#orbit-folder-name::placeholder { color:var(--muted); }
+#orbit-folder-name:focus { border-color:var(--primary); box-shadow:0 0 0 3px color-mix(in srgb, var(--primary) 17%, transparent); }
+.orbit-folder-error { margin:9px 2px 0; color:var(--secondary); font-size:13px; }
+.orbit-folder-error[hidden] { display:none !important; }
+.orbit-folder-actions { display:flex; justify-content:flex-end; align-items:center; gap:10px; margin-top:22px; }
+.orbit-folder-actions button { padding:11px 18px; border:0; border-radius:13px; font:inherit; font-size:14px; font-weight:600; cursor:pointer; transition:transform .15s,filter .15s,background .15s; }
+.orbit-folder-cancel { color:var(--text); background:transparent; }
+.orbit-folder-cancel:hover { background:var(--background); }
+.orbit-folder-create { color:#fff; background:var(--primary); }
+.orbit-folder-create:hover { filter:brightness(.95); }
+.orbit-folder-actions button:active { transform:scale(.97); }
+@keyframes orbitFolderDialogIn { from { opacity:0; transform:translateY(8px) scale(.98); } to { opacity:1; transform:translateY(0) scale(1); } }
+@media (prefers-reduced-motion: reduce) { .orbit-folder-dialog { animation:none; } }
