@@ -315,37 +315,59 @@
     });
   }
 
-  /* ADD FOLDER */
+  /* ADD FOLDER — THEME-AWARE CUSTOM DIALOG */
 
-  $("add-folder-btn").addEventListener("click", () => {
+  const folderDialog = $("orbit-folder-modal");
+  const folderNameField = $("orbit-folder-name");
+  const folderError = $("orbit-folder-error");
 
-    const folderName = prompt("Enter your new folder name:");
+  function openFolderDialog() {
+    folderNameField.value = "";
+    folderError.textContent = "";
+    folderError.hidden = true;
+    folderDialog.hidden = false;
+    setTimeout(() => folderNameField.focus(), 80);
+  }
 
-    if (folderName === null) return;
+  function closeFolderDialog() {
+    folderDialog.hidden = true;
+  }
 
-    const name = folderName.trim();
-
+  function submitFolderName() {
+    const name = folderNameField.value.trim();
     if (!name) {
-      alert("Please enter a folder name.");
+      folderError.textContent = "Please enter a folder name.";
+      folderError.hidden = false;
+      folderNameField.focus();
       return;
     }
 
     const alreadyExists = folders.some(
       folder => folder.toLowerCase() === name.toLowerCase()
     );
-
     if (alreadyExists) {
-      alert("This folder already exists.");
+      folderError.textContent = "This folder already exists.";
+      folderError.hidden = false;
+      folderNameField.focus();
       return;
     }
 
     folders.push(name);
-
     selectedFolder = name;
-
     saveFolders();
     renderAll();
+    closeFolderDialog();
+  }
 
+  $("add-folder-btn").addEventListener("click", openFolderDialog);
+  $("orbit-folder-cancel").addEventListener("click", closeFolderDialog);
+  $("orbit-folder-create").addEventListener("click", submitFolderName);
+  folderNameField.addEventListener("keydown", event => {
+    if (event.key === "Enter") submitFolderName();
+    if (event.key === "Escape") closeFolderDialog();
+  });
+  folderDialog.addEventListener("click", event => {
+    if (event.target === folderDialog) closeFolderDialog();
   });
 
   /* OPEN NEW ASSIGNMENT FORM */
