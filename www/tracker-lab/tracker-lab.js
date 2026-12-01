@@ -42,10 +42,10 @@
     const jan1=new Date(year,0,1);const start=new Date(jan1);start.setDate(start.getDate()-jan1.getDay());
     const last=new Date(year,11,31);const totalWeeks=Math.ceil((last-start)/(7*86400000))+1;
     root.style.gridTemplateColumns="repeat("+totalWeeks+",13px)";
-    const monthSeen=new Set();
+    
     for(let w=0;w<totalWeeks;w++){
       const weekStart=new Date(start);weekStart.setDate(start.getDate()+w*7);
-      if(weekStart.getMonth()!==new Date(start.getFullYear(),start.getMonth(),1).getMonth()||w===0){
+      const previousWeek=new Date(start);previousWeek.setDate(start.getDate()+(w-1)*7);\n      if(w===0||weekStart.getMonth()!==previousWeek.getMonth()){
         const label=document.createElement("span");label.className="month-label";label.style.gridColumn=(w+1);label.textContent=weekStart.toLocaleDateString(undefined,{month:"short"});root.append(label);
       }
       for(let dow=0;dow<7;dow++){
