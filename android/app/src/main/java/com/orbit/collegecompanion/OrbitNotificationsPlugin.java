@@ -15,9 +15,9 @@ import com.getcapacitor.PluginCall;
 import com.getcapacitor.PluginMethod;
 import com.getcapacitor.annotation.Permission;
 import com.getcapacitor.annotation.PermissionCallback;
-import com.getcapacitor.annotation.Plugin;
+import com.getcapacitor.annotation.CapacitorPlugin;
 
-@Plugin(
+@CapacitorPlugin(
     name = "OrbitNotifications",
     permissions = {
         @Permission(
