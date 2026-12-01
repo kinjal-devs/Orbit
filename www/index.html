@@ -6,7 +6,7 @@
     <title>Orbit | Student Dashboard</title>
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="settings.css" />
-    <link rel="stylesheet" href="streak.css" />
+    <link rel="stylesheet" href="streak.css" />\n    <link rel="stylesheet" href="notifications.css" />
     <link
       href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Nunito:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Lora:wght@400;500;600;700&display=swap"
       rel="stylesheet"
@@ -63,7 +63,7 @@
               <h1 id="greeting" onclick="editGreeting()">Hello, Kinjal ♡</h1>
               <p id="current-date">Loading date...</p>
             </div>
-            <button class="header-icon">♡</button>
+            <button class="notification-bell" id="notification-bell" aria-label="Notifications" title="Notifications">♧<span class="notification-badge" id="notification-badge"></span></button>
           </header>
 
           <!-- PROFILE CARD -->
@@ -1449,7 +1449,7 @@
       </main>
     </div>
 
-    <script src="script.js"></script>
+    <div class="notification-overlay" id="notification-overlay" aria-hidden="true">\n      <section class="notification-panel" role="dialog" aria-modal="true" aria-labelledby="notification-title">\n        <header class="notification-panel-header">\n          <div class="notification-title-wrap"><h2 id="notification-title">Notifications</h2><p>Your little Orbit updates ✧</p></div>\n          <div class="notification-header-actions"><button class="notification-action" id="notification-mark-all">Mark read</button><button class="notification-close" aria-label="Close">×</button></div>\n        </header>\n        <div class="notification-tabs"><button class="notification-tab active" data-filter="all">All</button><button class="notification-tab" data-filter="unread">Unread</button></div>\n        <div class="notification-list" id="notification-list"></div>\n        <footer class="notification-footer"><span>Saved on this device</span><button class="notification-action" id="notification-clear-all">Clear all</button></footer>\n      </section>\n    </div>\n    <script src="notifications.js"></script>\n    <script src="script.js"></script>
     <script src="streak.js"></script>
     <script src="attendance-calendar.js"></script>
     <script src="assignment-tracker.js"></script>
