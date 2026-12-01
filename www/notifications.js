@@ -25,4 +25,9 @@
  list.addEventListener("click",function(e){let del=e.target.closest("[data-delete]");if(del){e.stopPropagation();items=items.filter(function(n){return n.id!==del.dataset.delete});persist();return}let exp=e.target.closest("[data-expand]");if(exp){e.stopPropagation();let card=exp.closest(".notification-card");card.classList.toggle("expanded");exp.setAttribute("aria-expanded",card.classList.contains("expanded")?"true":"false");return}let card=e.target.closest("[data-id]");if(!card)return;let n=items.find(function(x){return x.id===card.dataset.id});if(!n)return;n.read=true;persist();close();if(n.page){let nav=document.querySelector('.nav-item[data-page="'+n.page+'"]');if(nav)nav.click()}});
  list.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){let card=e.target.closest("[data-id]");if(card&&e.target===card){e.preventDefault();card.click()}}});
  document.addEventListener("keydown",function(e){if(e.key==="Escape")close()});render();
+ // One-shot visual test, activated only by ?testNotification=1 in the URL.
+ if(new URLSearchParams(window.location.search).get("testNotification")==="1"){
+  window.addOrbitNotification({title:"Study reminder",message:"Your ORBIT notification is working! Tap to expand this preview and see the new card design.",icon:"📚"});
+  open();
+ }
 })();
