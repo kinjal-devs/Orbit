@@ -3635,3 +3635,8 @@ body {
 .orbit-folder-actions button:active { transform:scale(.97); }
 @keyframes orbitFolderDialogIn { from { opacity:0; transform:translateY(8px) scale(.98); } to { opacity:1; transform:translateY(0) scale(1); } }
 @media (prefers-reduced-motion: reduce) { .orbit-folder-dialog { animation:none; } }
+
+/* ATTENDANCE TYPE TABS — minimal addition, existing attendance layout unchanged */
+.attendance-type-switch { display:flex; gap:8px; margin:0 0 20px; }
+.attendance-type-tab { flex:1; padding:11px 14px; border:1px solid var(--border); border-radius:10px; background:var(--card); color:var(--text); font:inherit; cursor:pointer; }
+.attendance-type-tab.active { background:var(--primary); border-color:var(--primary); color:#fff; }
