@@ -1409,8 +1409,8 @@ function markAttendance(item, status) {
       ).length;
 
       const total = records.length;
-
       const percentage = total ? Math.round((present / total) * 100) : 0;
+      const colour = subjectColour(subject);
 
       const item = document.createElement("div");
       item.className = "subject-attendance-item";
@@ -1420,12 +1420,47 @@ function markAttendance(item, status) {
 
       const name = document.createElement("span");
       name.textContent = subject;
-      name.style.setProperty("--subject-colour",subjectColour(subject));name.classList.add("subject-colour-name");
+      name.style.setProperty("--subject-colour", colour);
+      name.classList.add("subject-colour-name");
 
       const value = document.createElement("strong");
       value.textContent = total ? `${percentage}%` : "Not marked yet";
 
-      heading.append(name, value);
+      const editColour = document.createElement("button");
+      editColour.type = "button";
+      editColour.className = "subject-attendance-edit-colour";
+      editColour.textContent = "Edit colour";
+      editColour.setAttribute("aria-label", `Edit ${subject} colour`);
+
+      const palette = document.createElement("div");
+      palette.className = "orbit-subject-palette subject-attendance-palette";
+      palette.hidden = true;
+      subjectColourPalette.forEach((swatchColour) => {
+        const swatch = document.createElement("button");
+        swatch.type = "button";
+        swatch.className = "orbit-subject-swatch";
+        swatch.style.setProperty("--swatch", swatchColour);
+        swatch.dataset.subjectColour = swatchColour;
+        swatch.setAttribute("aria-label", `Set ${subject} colour to ${swatchColour}`);
+        if (swatchColour.toLowerCase() === colour.toLowerCase()) swatch.classList.add("selected");
+        swatch.addEventListener("click", () => {
+          const map = loadSubjectColours();
+          map[subject] = swatchColour;
+          saveStorage("orbitSubjectColors", map);
+          renderSubjectAttendance();
+          if (typeof renderCalendarSubjectColours === "function") renderCalendarSubjectColours();
+          if (typeof renderCalendar === "function") renderCalendar();
+          if (typeof renderTimetable === "function") renderTimetable();
+        });
+        palette.appendChild(swatch);
+      });
+
+      editColour.addEventListener("click", () => {
+        palette.hidden = !palette.hidden;
+        editColour.textContent = palette.hidden ? "Edit colour" : "Done";
+      });
+
+      heading.append(name, value, editColour);
 
       const track = document.createElement("div");
       track.className = "subject-attendance-track";
@@ -1433,7 +1468,7 @@ function markAttendance(item, status) {
       const fill = document.createElement("div");
       fill.className = "subject-attendance-fill";
       fill.style.width = `${percentage}%`;
-      fill.style.backgroundColor=subjectColour(subject);
+      fill.style.backgroundColor = colour;
 
       track.appendChild(fill);
 
@@ -1441,12 +1476,12 @@ function markAttendance(item, status) {
       summary.className = "attendance-summary";
       summary.textContent = `${present} present · ${total - present} absent · ${total} recorded`;
 
-      item.append(heading, track, summary);
+      item.append(heading, palette, track, summary);
       subjectAttendanceList.appendChild(item);
     });
   }
 
-  /* CLASS FORM */
+/* CLASS FORM */
 
   function openClassForm(item = null) {
     editingClassId = item ? item.id : null;
