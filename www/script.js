@@ -2030,3 +2030,31 @@ function showPage(pageId) {
         selectedPage.classList.add("active");
     }
 }
+
+
+/* =========================================
+   TEMPORARY NATIVE NOTIFICATION TEST
+   Sends one test notification on the first APK launch.
+========================================= */
+(() => {
+  const TEST_KEY = "orbitNativeNotificationTestSent";
+  const capacitor = window.Capacitor;
+  if (!capacitor || capacitor.getPlatform?.() !== "android") return;
+
+  const nativeNotifications = capacitor.Plugins?.OrbitNotifications;
+  if (!nativeNotifications?.showNotification) {
+    console.warn("ORBIT native notification plugin is unavailable.");
+    return;
+  }
+
+  if (localStorage.getItem(TEST_KEY) === "1") return;
+
+  nativeNotifications.showNotification({
+    title: "ORBIT Test",
+    message: "Your Android notifications are connected! ♡"
+  }).then(() => {
+    localStorage.setItem(TEST_KEY, "1");
+  }).catch(error => {
+    console.warn("ORBIT test notification was not sent:", error);
+  });
+})();
