@@ -321,6 +321,12 @@
             <p>Your timetable, classes and attendance in one place.</p>
           </div>
 
+          <!-- ATTENDANCE TYPE SWITCH (same layout for both views) -->
+          <div class="attendance-type-switch" role="tablist" aria-label="Attendance type">
+            <button type="button" class="attendance-type-tab active" data-attendance-type="lecture" role="tab" aria-selected="true">Lectures</button>
+            <button type="button" class="attendance-type-tab" data-attendance-type="practical" role="tab" aria-selected="false">Practicals</button>
+          </div>
+
           <!-- WEEKLY TIMETABLE -->
           <div class="attendance-timetable">
             <div class="attendance-section-header">
@@ -467,6 +473,12 @@
                 id="class-subject"
                 placeholder="e.g. Mathematics"
               />
+
+              <label for="class-type">Class type</label>
+              <select id="class-type">
+                <option value="lecture">Lecture</option>
+                <option value="practical">Practical</option>
+              </select>
 
               <label for="class-day">Day</label>
               <select id="class-day">
