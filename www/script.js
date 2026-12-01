@@ -1005,6 +1005,9 @@ if (mottoCard) {
   const startInput = getElement("class-start");
   const endInput = getElement("class-end");
   const roomInput = getElement("class-room");
+  const classTypeInput = getElement("class-type");
+  const attendanceTypeTabs = document.querySelectorAll("[data-attendance-type]");
+  let activeAttendanceType = "lecture";
 
   const subjectAttendanceList = getElement("subject-attendance-list");
   const attendanceCalendar = getElement("attendance-calendar");
@@ -1034,6 +1037,9 @@ if (mottoCard) {
       typeof record.date === "string" &&
       ["Present", "Absent", "Cancelled"].includes(record.status),
   );
+
+  classes.forEach((item) => { if (!item.type) item.type = "lecture"; });
+  saveStorage("orbitTimetable", classes);
 
   let editingClassId = null;
 
@@ -1177,7 +1183,7 @@ if (mottoCard) {
     scheduleContainer.innerHTML = "";
 
     const dailyClasses = classes
-      .filter((item) => item.day === selectedDay)
+      .filter((item) => (item.type || "lecture") === activeAttendanceType && item.day === selectedDay)
       .sort((a, b) => a.start.localeCompare(b.start));
 
     if (dailyClasses.length === 0) {
@@ -1342,15 +1348,17 @@ function markAttendance(item, status) {
 
     const ring = getElement("overall-attendance-ring");
 
-    const total = attendanceRecords.filter((record) =>
+    const visibleClassIds = new Set(classes.filter((item) => (item.type || "lecture") === activeAttendanceType).map((item) => String(item.id)));
+    const visibleRecords = attendanceRecords.filter((record) => visibleClassIds.has(String(record.classId)));
+    const total = visibleRecords.filter((record) =>
       ["Present", "Absent", "Cancelled"].includes(record.status),
     ).length;
 
-    const present = attendanceRecords.filter(
+    const present = visibleRecords.filter(
       (record) => record.status === "Present",
     ).length;
 
-    const absent = attendanceRecords.filter(
+    const absent = visibleRecords.filter(
       (record) => record.status === "Absent",
     ).length;
 
@@ -1373,7 +1381,9 @@ function markAttendance(item, status) {
 
     subjectAttendanceList.innerHTML = "";
 
-    const subjects = [...new Set(classes.map((item) => item.subject))];
+    const visibleClasses = classes.filter((item) => (item.type || "lecture") === activeAttendanceType);
+    const visibleClassIds = new Set(visibleClasses.map((item) => String(item.id)));
+    const subjects = [...new Set(visibleClasses.map((item) => item.subject))];
 
     if (subjects.length === 0) {
       subjectAttendanceList.innerHTML =
@@ -1385,6 +1395,7 @@ function markAttendance(item, status) {
       const records = attendanceRecords.filter(
         (record) =>
           record.subject === subject &&
+          visibleClassIds.has(String(record.classId)) &&
           ["Present", "Absent"].includes(record.status),
       );
 
@@ -1443,6 +1454,7 @@ function markAttendance(item, status) {
     startInput.value = item ? item.start : "";
     endInput.value = item ? item.end : "";
     roomInput.value = item ? item.room || "" : "";
+    if (classTypeInput) classTypeInput.value = item ? (item.type || "lecture") : activeAttendanceType;
 
     classForm.hidden = false;
   }
@@ -1472,6 +1484,7 @@ function markAttendance(item, status) {
     const end = parseTime12(endInput.value);
 
     const room = roomInput.value.trim();
+    const type = classTypeInput?.value === "practical" ? "practical" : "lecture";
 
     if (!subject || !start || !end) {
       alert("Please enter a subject and valid times, like 9:00 AM.");
@@ -1499,6 +1512,7 @@ function markAttendance(item, status) {
         item.start = start;
         item.end = end;
         item.room = room;
+        item.type = type;
 
         attendanceRecords.forEach((record) => {
           if (String(record.classId) === String(editingClassId)) {
@@ -1514,6 +1528,7 @@ function markAttendance(item, status) {
         start,
         end,
         room,
+        type,
       });
     }
 
@@ -1634,9 +1649,10 @@ function markAttendance(item, status) {
         weekday: "long",
       });
 
-      const scheduled = classes.filter((item) => item.day === dayName);
+      const scheduled = classes.filter((item) => (item.type || "lecture") === activeAttendanceType && item.day === dayName);
+      const scheduledIds = new Set(scheduled.map((item) => String(item.id)));
       const dayRecords = attendanceRecords.filter(
-        (record) => record.date === key,
+        (record) => record.date === key && scheduledIds.has(String(record.classId)),
       );
 
       const present = dayRecords.filter(
@@ -1731,6 +1747,18 @@ if (scheduled.length > 0) {
     currentWeek = getMonday(chosenDate);
 
     renderAll();
+  });
+
+  attendanceTypeTabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      activeAttendanceType = tab.dataset.attendanceType === "practical" ? "practical" : "lecture";
+      attendanceTypeTabs.forEach((item) => {
+        const active = item === tab;
+        item.classList.toggle("active", active);
+        item.setAttribute("aria-selected", String(active));
+      });
+      renderAll();
+    });
   });
 
   /* RENDER EVERYTHING */
