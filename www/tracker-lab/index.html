@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7f2">
+  <title>ORBIT • Tracker Lab</title>
+  <link rel="stylesheet" href="tracker-lab.css">
+</head>
+<body>
+  <main class="wrap">
+    <header class="topbar">
+      <div class="brand"><span class="orbit-mark">◉</span><div><span class="eyebrow">ORBIT / EXPERIMENT</span><h1>Tracker Lab</h1></div></div>
+      <span class="prototype-pill">Standalone prototype</span>
+    </header>
+
+    <section class="intro">
+      <div><p class="eyebrow">YOUR CONSISTENCY, IN VIEW</p><h2>Small steps add up<span>.</span></h2><p class="intro-copy">A quiet place to see your learning rhythm and keep track of skills you’re growing.</p></div>
+      <button id="logToday" class="primary">＋ Log today</button>
+    </section>
+
+    <section class="stats-grid" aria-label="Study summary">
+      <article class="stat-card"><span class="stat-label">Current streak</span><strong id="currentStreak">0 <small>days</small></strong><span class="stat-foot">Keep your rhythm going</span></article>
+      <article class="stat-card"><span class="stat-label">Active days · this year</span><strong id="activeDays">0 <small>days</small></strong><span class="stat-foot">Days you logged learning</span></article>
+      <article class="stat-card"><span class="stat-label">Study time · this month</span><strong id="monthMinutes">0 <small>min</small></strong><span class="stat-foot">Time you chose to record</span></article>
+    </section>
+
+    <section class="panel heat-panel">
+      <div class="panel-heading"><div><p class="eyebrow">ACTIVITY</p><h3>Study heatmap</h3><p class="muted">Each square is a day. Tap a day to view or add minutes.</p></div><span id="yearLabel" class="year-tag"></span></div>
+      <div class="heatmap-scroll"><div id="heatmap" class="heatmap" aria-label="Study activity calendar"></div></div>
+      <div class="heat-legend"><span>Less</span><i class="level l0"></i><i class="level l1"></i><i class="level l2"></i><i class="level l3"></i><i class="level l4"></i><span>More</span></div>
+      <div id="dayDetail" class="day-detail" aria-live="polite">Select a square to inspect that day.</div>
+    </section>
+
+    <section class="panel skills-panel">
+      <div class="panel-heading"><div><p class="eyebrow">GROWTH</p><h3>Skills in progress</h3><p class="muted">Track progress at your own pace.</p></div><button id="addSkill" class="secondary">＋ Add skill</button></div>
+      <div id="skillsList" class="skills-list"></div>
+    </section>
+
+    <section class="panel milestones-panel">
+      <div class="panel-heading"><div><p class="eyebrow">MILESTONES</p><h3>Little wins</h3><p class="muted">Celebrate progress—not perfection.</p></div></div>
+      <div id="milestones" class="milestone-grid"></div>
+    </section>
+    <footer>Tracker Lab · Prototype data stays in this browser only.</footer>
+  </main>
+  <dialog id="logDialog">
+    <form method="dialog" id="logForm">
+      <h3>Log study time</h3><p id="logDateLabel" class="muted"></p>
+      <label for="minutesInput">Minutes studied</label><input id="minutesInput" type="number" min="0" max="1440" step="5" value="30">
+      <div class="dialog-actions"><button class="secondary" value="cancel">Cancel</button><button id="saveLog" class="primary" value="save">Save</button></div>
+    </form>
+  </dialog>
+  <script src="tracker-lab.js"></script>
+</body>
+</html>
