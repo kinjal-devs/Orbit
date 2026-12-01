@@ -25,17 +25,17 @@
 .notification-card.unread{background:color-mix(in srgb,var(--secondary) 7%,var(--card));border-left:3px solid var(--secondary);padding-left:12px}
 .notification-icon{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:14px;background:color-mix(in srgb,var(--primary) 12%,var(--card));color:var(--primary);font-size:19px}
 .notification-copy{min-width:0;flex:1}
-.notification-copy h3{color:var(--primary);font:600 14px/1.45 inherit;margin:1px 0 4px}
-.notification-copy p{color:var(--muted);font:13px/1.5 inherit;opacity:.9}
-.notification-time{display:block;color:var(--muted);font:11px inherit;margin-top:7px;opacity:.8}
+.notification-copy h3{color:var(--primary);font-family:inherit;font-size:14px;font-weight:600;line-height:1.45;margin:1px 0 4px}
+.notification-copy p{color:var(--muted);font-family:inherit;font-size:13px;line-height:1.5;opacity:.9}
+.notification-time{display:block;color:var(--muted);font-family:inherit;font-size:11px;margin-top:7px;opacity:.8}
 .notification-unread-dot{width:8px;height:8px;border-radius:50%;background:var(--secondary);margin-top:5px;flex-shrink:0}
 .notification-delete{border:0;background:transparent;color:var(--muted);cursor:pointer;padding:3px 5px;font:inherit;font-size:18px;line-height:1;opacity:.65;border-radius:8px}
 .notification-delete:hover{background:color-mix(in srgb,var(--primary) 8%,var(--card));opacity:1}
 .notification-empty{text-align:center;padding:42px 18px}
 .notification-empty-icon{width:62px;height:62px;margin:0 auto 12px;display:grid;place-items:center;border-radius:22px;background:color-mix(in srgb,var(--primary) 10%,var(--card));color:var(--primary);font-size:28px}
 .notification-empty h3{color:var(--primary);font:normal 21px Georgia,serif;margin-bottom:7px}
-.notification-empty p{color:var(--muted);font:13px/1.5 inherit;max-width:260px;margin:auto}
-.notification-footer{border-top:1px solid var(--border);padding:12px 18px;display:flex;justify-content:space-between;align-items:center;color:var(--muted);font:11px inherit;background:var(--background)}
+.notification-empty p{color:var(--muted);font-family:inherit;font-size:13px;line-height:1.5;max-width:260px;margin:auto}
+.notification-footer{border-top:1px solid var(--border);padding:12px 18px;display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-family:inherit;font-size:11px;background:var(--background)}
 @keyframes orbitNotifFade{from{opacity:0}to{opacity:1}}
 @keyframes orbitNotifRise{from{opacity:0;transform:translateY(8px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(max-width:600px){.notification-overlay{padding:7px;align-items:flex-end}.notification-panel{max-height:88vh;border-radius:23px 23px 17px 17px;width:100%}.notification-panel-header{padding:18px 15px 13px}.notification-title-wrap h2{font-size:25px}.notification-tabs{padding:0 15px 12px}.notification-list{padding:0 9px 12px;gap:8px}.notification-card{padding:13px 12px;border-radius:15px}.notification-card.unread{padding-left:10px}.notification-footer{padding:11px 14px}}
