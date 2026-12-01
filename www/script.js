@@ -679,10 +679,9 @@ if (mottoCard) {
       const card = document.createElement("div");
       card.className = "selected-date-event";
 
-      card.style.setProperty(
-        "--event-colour",
-        categoryColours[event.category] || "#E8B4C8",
-      );
+      const matchedSubject=getSubjectNames().find(subject=>subject.toLowerCase()===event.title.trim().toLowerCase());
+      const eventColour=matchedSubject?subjectColour(matchedSubject):(categoryColours[event.category]||"#E8B4C8");
+      card.style.setProperty("--event-colour",eventColour);
 
       const title = document.createElement("h3");
       title.textContent = event.title;
@@ -748,18 +747,9 @@ if (mottoCard) {
         const dots = document.createElement("span");
         dots.className = "calendar-day-dots";
 
-        const categories = [
-          ...new Set(dayEvents.map((event) => event.category)),
-        ];
+        const dotColours=[...new Set(dayEvents.map(event=>{const match=getSubjectNames().find(subject=>subject.toLowerCase()===event.title.trim().toLowerCase());return match?subjectColour(match):(categoryColours[event.category]||"#E8B4C8");}))];
 
-        categories.forEach((category) => {
-          const dot = document.createElement("span");
-
-          dot.className = "calendar-category-dot";
-          dot.style.backgroundColor = categoryColours[category] || "#E8B4C8";
-
-          dots.appendChild(dot);
-        });
+        dotColours.forEach(colour=>{const dot=document.createElement("span");dot.className="calendar-category-dot";dot.style.backgroundColor=colour;dots.appendChild(dot);});
 
         button.appendChild(dots);
       }
