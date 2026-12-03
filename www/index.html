@@ -175,111 +175,77 @@
         </section>
 
         <!-- CALENDAR PAGE -->
-        <section class="page" id="calendar">
-          <div class="page-heading">
-            <p class="eyebrow">PLAN YOUR DAYS</p>
-            <h1>Calendar ♡</h1>
-            <p>Keep track of your important dates and events.</p>
-          </div>
-
-          <!-- CATEGORY INDEX -->
-          <div class="category-index">
-            <div class="category-heading">
-              <p class="eyebrow">YOUR CATEGORIES</p>
-              <h3>Calendar Key ♡</h3>
+        <section class="page orbit-calendar-page" id="calendar">
+          <header class="orbit-calendar-intro">
+            <div>
+              <p class="eyebrow">MAKE ROOM FOR WHAT MATTERS</p>
+              <h1>Calendar <span>✦</span></h1>
+              <p>Your classes, deadlines and little plans — all in one place.</p>
             </div>
+            <button id="add-event-btn" class="orbit-calendar-add">
+              <span>＋</span> Add event
+            </button>
+          </header>
 
-            <div class="category-list">
-              <div class="category-item">
-                <span class="category-colour college-colour"></span
-                ><span>College</span>
+          <section class="orbit-calendar-board" aria-label="Monthly calendar">
+            <div class="orbit-calendar-board-top">
+              <div>
+                <p class="eyebrow">YOUR MONTH AT A GLANCE</p>
+                <div class="calendar-month-year orbit-month-title">
+                  <h2 id="calendar-month">November</h2>
+                  <p id="calendar-year">2026</p>
+                </div>
               </div>
-              <div class="category-item">
-                <span class="category-colour study-colour"></span
-                ><span>Study</span>
-              </div>
-              <div class="category-item">
-                <span class="category-colour exam-colour"></span
-                ><span>Exam</span>
-              </div>
-              <div class="category-item">
-                <span class="category-colour personal-colour"></span
-                ><span>Personal</span>
-              </div>
-              <div class="category-item">
-                <span class="category-colour other-colour"></span
-                ><span>Other</span>
+              <div class="orbit-month-controls">
+                <button id="prev-month" class="calendar-nav" aria-label="Previous month">‹</button>
+                <button id="next-month" class="calendar-nav" aria-label="Next month">›</button>
               </div>
             </div>
-          </div>
 
-          <!-- SUBJECT COLOURS -->
-          <div class="category-index subject-colour-index">
-            <div class="category-heading">
-              <p class="eyebrow">PERSONALISE</p>
-              <h3>Subject Colours ♡</h3>
-              <small>Change a subject colour here; it updates Attendance too.</small>
-            </div>
-            <div id="calendar-subject-colours" class="calendar-subject-colours"></div>
-          </div>
-
-          <!-- CALENDAR CARD -->
-          <div class="calendar-card">
-            <div class="calendar-header">
-              <button id="prev-month" class="calendar-nav">‹</button>
-              <div class="calendar-month-year">
-                <h2 id="calendar-month">November</h2>
-                <p id="calendar-year">2026</p>
-              </div>
-              <button id="next-month" class="calendar-nav">›</button>
+            <div class="orbit-calendar-key">
+              <span><i class="college-colour"></i>College</span>
+              <span><i class="study-colour"></i>Study</span>
+              <span><i class="exam-colour"></i>Exam</span>
+              <span><i class="personal-colour"></i>Personal</span>
+              <span><i class="other-colour"></i>Other</span>
             </div>
 
-            <div class="calendar-weekdays">
-              <span>Mon</span><span>Tue</span><span>Wed</span> <span>Thu</span
-              ><span>Fri</span><span>Sat</span><span>Sun</span>
+            <div class="calendar-weekdays orbit-weekdays">
+              <span>MON</span><span>TUE</span><span>WED</span><span>THU</span>
+              <span>FRI</span><span>SAT</span><span>SUN</span>
             </div>
-
-            <div id="calendar-days" class="calendar-days"></div>
-
-            <div class="calendar-legend">
-              <span class="today-dot"></span><small>Today</small>
-              <span class="event-dot"></span><small>Has an event</small>
+            <div id="calendar-days" class="calendar-days orbit-calendar-days"></div>
+            <div class="orbit-calendar-footnote">
+              <span><i class="orbit-today-marker"></i> Today</span>
+              <span><i class="orbit-event-marker"></i> Scheduled</span>
             </div>
-          </div>
+          </section>
 
-          <!-- SELECTED DATE -->
-          <div class="selected-date-section">
-            <div class="selected-date-header">
+          <section class="orbit-agenda-section">
+            <div class="orbit-agenda-heading">
               <div>
                 <p class="eyebrow">YOUR DAY</p>
                 <h2 id="selected-date-heading">Selected Date ♡</h2>
               </div>
+              <span class="orbit-agenda-caption">Daily agenda</span>
             </div>
-
-            <div id="selected-date-events" class="selected-date-events">
+            <div id="selected-date-events" class="selected-date-events orbit-agenda-list">
               <div class="selected-date-empty">
                 <span>✧</span>
                 <p>Select a date to see your plans.</p>
                 <small>Your daily schedule will appear here ♡</small>
               </div>
             </div>
-          </div>
+          </section>
 
-          <!-- MONTHLY EVENTS -->
-          <div class="calendar-events">
+          <section class="orbit-month-events">
             <div class="calendar-events-header">
               <div>
-                <p class="eyebrow">YOUR SCHEDULE</p>
+                <p class="eyebrow">COMING UP</p>
                 <h2 id="monthly-events-title">This Month's Events</h2>
-                <p class="monthly-events-subtitle">
-                  Everything you have planned ♡
-                </p>
+                <p class="monthly-events-subtitle">A little look at what's ahead.</p>
               </div>
-              <button id="add-event-btn" class="add-event-btn">
-                + Add Event
-              </button>
             </div>
-
             <div id="calendar-event-list" class="calendar-event-list">
               <div class="calendar-empty">
                 <span>✧</span>
@@ -287,7 +253,15 @@
                 <small>Your upcoming plans will appear here ♡</small>
               </div>
             </div>
-          </div>
+          </section>
+
+          <details class="orbit-calendar-customise">
+            <summary>
+              <span><strong>Subject colours</strong><small>Personalise the colours used for your classes</small></span>
+              <span class="orbit-details-chevron">⌄</span>
+            </summary>
+            <div id="calendar-subject-colours" class="calendar-subject-colours"></div>
+          </details>
 
           <!-- ADD EVENT FORM -->
           <div id="event-form" class="event-form" hidden>
@@ -296,17 +270,10 @@
                 <h2>New Event ♡</h2>
                 <button id="close-event-form" type="button">×</button>
               </div>
-
               <label for="event-title">Event name</label>
-              <input
-                type="text"
-                id="event-title"
-                placeholder="e.g. Physics assignment"
-              />
-
+              <input type="text" id="event-title" placeholder="e.g. Physics assignment" />
               <label for="event-date">Date</label>
               <input type="date" id="event-date" />
-
               <label for="event-category">Category</label>
               <select id="event-category">
                 <option value="College">College</option>
@@ -315,10 +282,7 @@
                 <option value="Personal">Personal</option>
                 <option value="Other">Other</option>
               </select>
-
-              <button id="save-event-btn" class="save-event-btn" type="button">
-                Save Event
-              </button>
+              <button id="save-event-btn" class="save-event-btn" type="button">Save Event</button>
             </div>
           </div>
         </section>
