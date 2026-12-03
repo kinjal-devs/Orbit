@@ -1187,7 +1187,7 @@ if (mottoCard) {
     scheduleContainer.innerHTML = "";
 
     const dailyClasses = classes
-      .filter((item) => (item.type || "lecture") === activeAttendanceType && item.day === selectedDay)
+      .filter((item) => (item.type || "lecture") === activeAttendanceType && (item.day === selectedDay || (item.day === "Weekdays" && selectedDay !== "Saturday" && selectedDay !== "Sunday")))
       .sort((a, b) => a.start.localeCompare(b.start));
 
     if (dailyClasses.length === 0) {
@@ -1492,7 +1492,7 @@ function markAttendance(item, status) {
 
     subjectInput.value = item ? item.subject : "";
     selectedSubjectColour=item?subjectColour(item.subject):null;refreshSubjectColourPicker();
-    dayInput.value = item ? item.day : getDayName(parseISODate(selectedDate));
+    dayInput.value = item ? item.day : "Weekdays";
 
     startInput.value = item ? item.start : "";
     endInput.value = item ? item.end : "";
@@ -1534,7 +1534,7 @@ function markAttendance(item, status) {
       return;
     }
 
-    if (!dayNames.includes(day)) {
+    if (day !== "Weekdays" && !dayNames.includes(day)) {
       alert("Please select a valid day.");
       return;
     }
@@ -1581,12 +1581,14 @@ function markAttendance(item, status) {
 
     saveAttendance();
 
-    const selectedDayIndex = dayNames.indexOf(day);
-    const classDate = new Date(currentWeek);
-
-    classDate.setDate(classDate.getDate() + selectedDayIndex);
-
-    selectedDate = formatISODate(classDate);
+    if (day === "Weekdays") {
+      selectedDate = formatISODate(currentWeek);
+    } else {
+      const selectedDayIndex = dayNames.indexOf(day);
+      const classDate = new Date(currentWeek);
+      classDate.setDate(classDate.getDate() + selectedDayIndex);
+      selectedDate = formatISODate(classDate);
+    }
 
     closeForm();
     renderAll();
@@ -1694,7 +1696,7 @@ function markAttendance(item, status) {
         weekday: "long",
       });
 
-      const scheduled = classes.filter((item) => (item.type || "lecture") === activeAttendanceType && item.day === dayName);
+      const scheduled = classes.filter((item) => (item.type || "lecture") === activeAttendanceType && (item.day === dayName || (item.day === "Weekdays" && dayName !== "Saturday" && dayName !== "Sunday")));
       const scheduledIds = new Set(scheduled.map((item) => String(item.id)));
       const dayRecords = attendanceRecords.filter(
         (record) => record.date === key && scheduledIds.has(String(record.classId)),
@@ -1879,7 +1881,7 @@ function updateHomeDashboard() {
   // TODAY'S CLASSES
 
   const todayClasses = classes
-    .filter(item => item.day === todayName)
+    .filter(item => item.day === todayName || (item.day === "Weekdays" && todayName !== "Saturday" && todayName !== "Sunday"))
     .sort((a, b) => a.start.localeCompare(b.start));
 
   // PENDING TASKS
