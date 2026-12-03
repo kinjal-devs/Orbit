@@ -3811,3 +3811,36 @@ body {
 @media (prefers-reduced-motion:reduce) {
   .orbit-calendar-days .calendar-day,.orbit-details-chevron { transition:none; }
 }
+
+
+/* Calendar category accents inherit the active ORBIT palette. */
+:root {
+  --calendar-college: color-mix(in srgb, var(--primary) 68%, var(--card));
+  --calendar-study: color-mix(in srgb, var(--secondary) 62%, var(--card));
+  --calendar-exam: color-mix(in srgb, var(--primary) 42%, var(--secondary));
+  --calendar-personal: color-mix(in srgb, var(--primary) 28%, var(--secondary));
+  --calendar-other: color-mix(in srgb, var(--secondary) 34%, var(--card));
+}
+.orbit-calendar-key .college-colour { background:var(--calendar-college); }
+.orbit-calendar-key .study-colour { background:var(--calendar-study); }
+.orbit-calendar-key .exam-colour { background:var(--calendar-exam); }
+.orbit-calendar-key .personal-colour { background:var(--calendar-personal); }
+.orbit-calendar-key .other-colour { background:var(--calendar-other); }
+.orbit-month-events .event-category-tag {
+  background:color-mix(in srgb, var(--event-colour) 24%, var(--card)) !important;
+  color:var(--text);
+  border:1px solid color-mix(in srgb, var(--event-colour) 45%, var(--border));
+}
+.orbit-calendar-add,
+.orbit-month-controls .calendar-nav,
+.orbit-calendar-customise,
+.orbit-calendar-board,
+.orbit-agenda-list .selected-date-event,
+.orbit-month-events .calendar-event-item {
+  transition:background-color .2s ease,border-color .2s ease,color .2s ease;
+}
+.orbit-calendar-days .calendar-day.selected {
+  color:var(--background);
+  background:var(--primary);
+}
+.orbit-calendar-add { color:var(--background); }
