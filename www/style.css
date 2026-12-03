@@ -3696,7 +3696,7 @@ body {
 .orbit-calendar-add {
   flex:0 0 auto; display:inline-flex; align-items:center; gap:6px;
   padding:11px 14px; border:0; border-radius:13px;
-  background:var(--primary); color:#fff; font:600 12px inherit;
+  background:var(--primary); color:#fff; font-family:inherit; font-size:12px; font-weight:600;
   cursor:pointer; box-shadow:0 5px 14px color-mix(in srgb,var(--primary) 20%,transparent);
 }
 .orbit-calendar-add span { font-size:17px; line-height:12px; }
