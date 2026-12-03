@@ -630,12 +630,14 @@ if (mottoCard) {
       typeof event.date === "string",
   );
 
+  // Category colours are theme tokens, so the calendar follows the
+  // palette and light/dark mode selected in Settings.
   const categoryColours = {
-    College: "#A8B99A",
-    Study: "#F3E5B5",
-    Exam: "#C77B83",
-    Personal: "#A9C6D8",
-    Other: "#E8B4C8",
+    College: "var(--calendar-college)",
+    Study: "var(--calendar-study)",
+    Exam: "var(--calendar-exam)",
+    Personal: "var(--calendar-personal)",
+    Other: "var(--calendar-other)",
   };
 
   function saveEvents() {
